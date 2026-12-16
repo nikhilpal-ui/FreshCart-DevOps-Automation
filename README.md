@@ -22,7 +22,7 @@ cp .env.example .env
 docker compose up --build
 ```
 Open:
-- Storefront: http://localhost:5173
+- Storefront: http://localhost:5174
 - API health: http://localhost:5000/api/health
 - Products: http://localhost:5000/api/products
 
