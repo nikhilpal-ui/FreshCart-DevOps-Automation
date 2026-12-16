@@ -1,0 +1,68 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: freshcart-api
+  namespace: freshcart
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: freshcart-api
+  template:
+    metadata:
+      labels:
+        app: freshcart-api
+    spec:
+      containers:
+        - name: api
+          image: freshcart-api:ci-10
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 5000
+
+          env:
+            - name: PORT
+              value: "5000"
+
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: freshcart-api-secret
+                  key: DATABASE_URL
+
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: freshcart-api
+  namespace: freshcart
+spec:
+  selector:
+    app: freshcart-api
+  ports:
+    - port: 5000
+      targetPort: 5000

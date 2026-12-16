@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: freshcart-web
+  namespace: freshcart
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: freshcart-web }
+  template:
+    metadata:
+      labels: { app: freshcart-web }
+    spec:
+      containers:
+        - name: web
+          image: freshcart-web:ci-10
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 80 }]
+          readinessProbe:
+            httpGet: { path: /, port: 80 }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 300m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: freshcart-web
+  namespace: freshcart
+spec:
+  type: NodePort
+  selector: { app: freshcart-web }
+  ports: [{ port: 80, targetPort: 80, nodePort: 30080 }]

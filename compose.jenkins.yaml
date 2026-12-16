@@ -1,0 +1,7 @@
+
+services:
+  api:
+    image: freshcart-api:${IMAGE_TAG:-ci-7}
+
+  web:
+    image: freshcart-web:${IMAGE_TAG:-ci-7}

@@ -1,0 +1,48 @@
+node_modules
+dist
+.env
+coverage
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+freshcart-deploy-config.json
+freshcart-db-backup.sql
+jenkins-home-backup.tar.gz
+# Credentials and secrets
+*.pem
+*.key
+*.p12
+*.pfx
+kubeconfig*
+**/*secret*.yaml
+**/*secret*.yml
+
+# Local Jenkins data
+jenkins_home/
+**/node_modules/
+**/dist/
+
+# Database files
+*.dump
+*.sqlite
+backups/
+# Kubernetes credentials
+jenkins-kubeconfig.yaml
+*kubeconfig*
+**/*secret*.yaml
+**/*secret*.yml
+
+# Docker image archives
+*.tar
+*.tar.gz
+
+# Temporary files
+jenkins-backend-src-check/
+Jenkinsfile.backup
+
+# Local deployment configuration
+freshcart-deploy-config.json
+freshcart-db-backup.sql
+jenkins-home-backup.tar.gz

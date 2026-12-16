@@ -1,0 +1,40 @@
+
+
+name: freshcart-updated-email-and-products
+
+services:
+  api:
+    image: freshcart-api:${IMAGE_TAG:-ci-7}
+
+    environment:
+      PORT: "5000"
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL required}
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: "587"
+      SMTP_SECURE: "false"
+      SMTP_USER: ${SMTP_USER:?SMTP_USER required}
+      SMTP_PASS: ${SMTP_PASS:?SMTP_PASS required}
+      MAIL_FROM: ${MAIL_FROM:?MAIL_FROM required}
+
+    ports:
+      - "5001:5000"
+
+    networks:
+      default:
+        aliases:
+          - freshcart-api
+
+  web:
+    image: freshcart-web:${IMAGE_TAG:-ci-7}
+
+    ports:
+      - "5174:80"
+
+    networks:
+      - default
+
+networks:
+  default:
+    external: true
+    name: freshcart-updated-email-and-products_default
+
