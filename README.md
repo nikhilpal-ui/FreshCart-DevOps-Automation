@@ -23,8 +23,8 @@ docker compose up --build
 ```
 Open:
 - Storefront: http://localhost:5174
-- API health: http://localhost:5000/api/health
-- Products: http://localhost:5000/api/products
+- API health: http://localhost:50000/api/health
+- Products: http://localhost:50000/api/products
 
 The catalogue is checked at API startup and missing sample products are added automatically, including vegetables, fruits, juices, pulses, staples, dry fruits, snacks, and dairy alternatives.
 
